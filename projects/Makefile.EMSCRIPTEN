@@ -1,0 +1,39 @@
+-include $(PWD)/rules_base
+
+%.html: $(OFILES)
+	$(CXX) -o $@ $(OFILES) $(LDFLAGS) $(LIBS)
+
+# Emscripten compiler flags
+CFLAGS := -O3 -DCPP_MEMORY -Wall \
+	-I$(PWD)/../sources \
+	-I$(PWD)/../sources/Externals/SDL \
+	-s USE_SDL=1 \
+	-s ALLOW_MEMORY_GROWTH=1 \
+	-s TOTAL_MEMORY=67108864 \
+	-s FORCE_FILESYSTEM=1 \
+	-s EXPORTED_FUNCTIONS='["_main"]' \
+	-s EXTRA_EXPORTED_RUNTIME_METHODS='["ccall", "cwrap"]' \
+	-D_NDEBUG
+
+# For debugging, uncomment:
+# CFLAGS := -g -DCPP_MEMORY -Wall -I$(PWD)/../sources -I$(PWD)/../sources/Externals/SDL -s USE_SDL=1 -s ALLOW_MEMORY_GROWTH=1 -s ASSERTIONS=1 -D_DEBUG
+
+CXXFLAGS := $(CFLAGS)
+
+# Linker flags for Emscripten
+LDFLAGS := -s USE_SDL=1 \
+	-s ALLOW_MEMORY_GROWTH=1 \
+	-s TOTAL_MEMORY=67108864 \
+	-s FORCE_FILESYSTEM=1 \
+	-s EXPORTED_FUNCTIONS='["_main"]' \
+	-s EXTRA_EXPORTED_RUNTIME_METHODS='["ccall", "cwrap"]' \
+	--preload-file resources@/ \
+	--shell-file $(PWD)/shell.html
+
+# SDL library for Emscripten (built-in)
+LIBS := -lSDL
+
+EXTENSION := html
+
+# Override compiler to use Emscripten
+export PREFIX := em

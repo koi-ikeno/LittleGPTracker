@@ -1,6 +1,11 @@
 bin/**
 build/**
-projects/build**
+projects/build*/
+projects/buildEMSCRIPTEN/
+projects/buildDEB/
+projects/buildRASPI/
+projects/buildPSP/
+projects/buildW32/
 tracks/**
 *.dat
 *.wav
@@ -8,3 +13,10 @@ tracks/**
 *elf*
 *dge*
 .vscode
+
+# Web build artifacts (Emscripten)
+projects/lgpt.html
+projects/lgpt.js
+projects/lgpt.wasm
+projects/lgpt.data
+projects/lgpt.js.mem

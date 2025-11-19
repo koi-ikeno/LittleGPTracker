@@ -169,6 +169,18 @@ MIYOODIRS      :=    . \
 				../sources/Adapters/SDL/GUI \
 				../sources/Adapters/SDL/Timer
 
+EMSCRIPTENDIRS :=    . \
+				../sources/Adapters/DEB/Main \
+				../sources/Adapters/Unix/FileSystem \
+				../sources/System/Process \
+				../sources/Adapters/Unix/Process \
+				../sources/Adapters/DEB/System \
+				../sources/Adapters/Dummy/Midi \
+				../sources/Adapters/SDL/Audio \
+				../sources/Adapters/SDL/Process \
+				../sources/Adapters/SDL/GUI \
+				../sources/Adapters/SDL/Timer
+
 PSPDIRS	:=    . \
 				../sources/Adapters/PSP/Main \
 				../sources/Adapters/PSP/FileSystem \
@@ -300,7 +312,21 @@ MIYOOFILES    :=  GPSDLMain.o \
 					GUIFactory.o \
 					SDLEventManager.o \
 					DummyMidi.o \
-					SDLGUIWindowImp.o 
+					SDLGUIWindowImp.o
+
+EMSCRIPTENFILES :=  DEBmain.o \
+					UnixFileSystem.o \
+					DEBSystem.o \
+					Process.o \
+					UnixProcess.o \
+					DummyMidi.o \
+					SDLAudio.o \
+					SDLAudioDriver.o \
+					SDLProcess.o \
+					SDLTimer.o \
+					GUIFactory.o \
+					SDLEventManager.o \
+					SDLGUIWindowImp.o
 
 PSPFILES		:=	PSPmain.o  \
 					PSPFileSystem.o \
