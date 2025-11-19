@@ -4,8 +4,8 @@
 
 LeakManager LeakManager::_instance ;
 
-LeakManager::LeakManager():_list(true) {
-	
+LeakManager::LeakManager():_list(true) {  // Set ownership to true so LeakElements are properly deleted
+
 }
 
 LeakManager::~LeakManager() {

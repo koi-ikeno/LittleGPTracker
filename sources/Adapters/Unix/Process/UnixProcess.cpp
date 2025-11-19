@@ -14,6 +14,7 @@ bool UnixProcessFactory::BeginThread(SysThread& thread) {
 pthread_t pthread ;
 
 	pthread_create(&pthread,0,_UnixStartThread,&thread) ;
+	pthread_detach(pthread) ;  // Detach thread to avoid resource leak
 	return true ;
 }
 

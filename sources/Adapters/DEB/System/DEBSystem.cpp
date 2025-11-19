@@ -14,6 +14,8 @@
 #include "Adapters/Unix/Process/UnixProcess.h"
 #include "Application/Model/Config.h"
 #include "System/Console/Logger.h"
+#include "Services/Audio/Audio.h"
+#include "Services/Midi/MidiService.h"
 #include <time.h>
 #include <sys/time.h>
 #include <unistd.h>
@@ -125,6 +127,20 @@ void DEBSystem::Boot(int argc,char **argv) {
 } ;
 
 void DEBSystem::Shutdown() {
+	// Close audio system
+	Audio *audio = Audio::GetInstance();
+	if (audio) {
+		audio->Close();
+	}
+
+	// Close MIDI service
+	MidiService *midi = MidiService::GetInstance();
+	if (midi) {
+		midi->Close();
+	}
+
+	// Note: SDL_Quit is already registered with atexit() in Boot()
+	// Other factory instances will be cleaned up by their destructors
 } ;
 
 static int secbase=0 ;

@@ -21,7 +21,7 @@ public:
 	void AddElement(void *e) ;
 	void RemoveElement(void *e) ;
 private:
-	T_SimpleList<LeakElement> _list ;
+	T_SimpleList<LeakElement> _list ;  // Ownership set to true in constructor to prevent leak
 	static LeakManager _instance ;
 } ;
 #endif

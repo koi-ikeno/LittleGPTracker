@@ -3,7 +3,7 @@
 #include <string.h>
 #include "Adapters/SDL/GUI/SDLGUIWindowImp.h"
 
-int main(int argc,char *argv[]) 
+int main(int argc,char *argv[])
 {
 	DEBSystem::Boot(argc,argv) ;
 
@@ -14,6 +14,9 @@ int main(int argc,char *argv[])
 	Application::GetInstance()->Init(params) ;
 
 	int retval=DEBSystem::MainLoop() ;
+
+	// Cleanup resources before exiting
+	DEBSystem::Shutdown() ;
 
 	return retval ;
 }
